@@ -1,0 +1,38 @@
+{
+  "name": "26-nj-gl-bid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "南京鼓楼医院高危病人筛查与管理系统 (JSZC-320100-JZCG-G2026-0273)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "vue-tsc --noEmit",
+    "db:migrate": "wrangler d1 execute Allworld --remote --file=./schema.sql",
+    "db:seed": "wrangler d1 execute Allworld --remote --file=./schema.sql",
+    "deploy:worker": "wrangler deploy --config wrangler.toml",
+    "upload:r2": "node scripts/upload-r2.mjs",
+    "deploy": "npm run build && npm run upload:r2 && npm run deploy:worker"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241112.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10",
+    "wrangler": "^3.91.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
